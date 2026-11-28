@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+python-multipart
+yt-dlp[default]
+demucs
+librosa
+soundfile
+numpy
+faster-whisper

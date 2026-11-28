@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Karaoke</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">🎤</span><b>Karaoke</b></div>
+  <form id="addForm" class="add">
+    <textarea id="urls" rows="1" placeholder="Pegá un link de YouTube (o varios) y apretá Enter…" spellcheck="false"></textarea>
+    <label class="chk"><input type="checkbox" id="autoQueue" checked> a la cola</label>
+    <button class="btn primary" type="submit">Agregar</button>
+    <button class="btn" type="button" id="pickFile" title="O arrastrá un archivo de audio a la ventana">Subir audio</button>
+    <input type="file" id="fileInput" accept="audio/*,video/*" hidden>
+  </form>
+</header>
+<div id="warn" class="warn" hidden></div>
+
+<main class="layout">
+  <aside class="side">
+    <section>
+      <h2>Cola <small id="qCount"></small></h2>
+      <ol id="queue" class="list"></ol>
+    </section>
+    <section>
+      <h2>Biblioteca</h2>
+      <ul id="library" class="list"></ul>
+    </section>
+  </aside>
+
+  <section class="center">
+    <div id="stage" class="stage">
+      <div class="meta">
+        <div class="titles"><h1 id="title">Elegí un tema</h1><p id="artist"></p></div>
+        <div id="chips" class="chips"></div>
+        <button id="fsBtn" class="icon" title="Pantalla completa (F)">⛶</button>
+      </div>
+
+      <div class="lyricsWrap">
+        <div id="lyrics" class="lyrics"><p class="empty">Pegá un link arriba para crear tu primer karaoke.<br>Se descarga, se separa la voz, se analiza y se busca la letra.</p></div>
+        <div id="countdown" class="countdown" hidden></div>
+        <div id="result" class="result" hidden></div>
+      </div>
+
+      <div class="hud" id="hud" hidden>
+        <div class="pitch"><span id="micNote">–</span><i id="micBar"></i></div>
+        <div class="fb" id="fb"></div>
+        <div class="score"><b id="scoreVal">0</b><small id="scoreAcc"></small></div>
+      </div>
+
+      <div class="transport">
+        <button class="icon big" id="playBtn" title="Reproducir / pausar (Espacio)">▶</button>
+        <button class="icon" id="nextBtn" title="Siguiente de la cola (N)">⏭</button>
+        <span id="tNow" class="time">0:00</span>
+        <input type="range" id="seek" min="0" max="1000" value="0">
+        <span id="tDur" class="time">0:00</span>
+      </div>
+    </div>
+
+    <div class="panels">
+      <section class="panel">
+        <h2>Mezcla</h2>
+        <div class="presets">
+          <button class="btn sm" data-preset="karaoke">Sin voz</button>
+          <button class="btn sm" data-preset="guide">Voz guía</button>
+          <button class="btn sm" data-preset="all">Original</button>
+          <button class="btn sm" data-preset="vocals">Solo voz</button>
+        </div>
+        <div id="strips" class="strips"></div>
+        <label class="row">Volumen general <input type="range" id="masterVol" min="0" max="1.5" step="0.01" value="1"></label>
+      </section>
+
+      <section class="panel">
+        <h2>Micrófono y puntaje</h2>
+        <button class="btn primary" id="micBtn">Activar micrófono</button>
+        <label class="chk block"><input type="checkbox" id="monitor"> Escucharme (usá auriculares)</label>
+        <label class="row">Volumen de mi voz <input type="range" id="micVol" min="0" max="2" step="0.01" value="1"></label>
+        <p class="hint">Comparo tu afinación con la voz original de la canción. Con auriculares funciona mucho mejor.</p>
+      </section>
+
+      <section class="panel">
+        <h2>Letra y descargas</h2>
+        <div class="row between"><span>Sincronización</span>
+          <span class="nudge"><button class="btn sm" id="offM">−0.1s</button><b id="offVal">0.0s</b><button class="btn sm" id="offP">+0.1s</button></span>
+        </div>
+        <div class="row wrap">
+          <button class="btn" id="lyricsBtn">Letra…</button>
+          <a class="btn" id="dlOrig" href="#" download>⬇ Original</a>
+          <a class="btn" id="dlInst" href="#" download>⬇ Instrumental</a>
+          <a class="btn" id="dlVoc" href="#" download>⬇ Voz</a>
+        </div>
+        <p class="hint" id="lyricsNote"></p>
+        <p class="hint">Atajos: Espacio pausa · ← → ±5 s · F pantalla completa · N siguiente</p>
+      </section>
+    </div>
+  </section>
+</main>
+
+<dialog id="lyricsDlg">
+  <form method="dialog" class="dlg">
+    <h3>Letra del tema</h3>
+    <label>Título <input id="dTitle"></label>
+    <label>Artista <input id="dArtist"></label>
+    <div class="row wrap">
+      <button type="button" class="btn primary" id="dSearch">Guardar y buscar letra online</button>
+      <button type="button" class="btn" id="dWhisper">Transcribir desde la voz (Whisper)</button>
+    </div>
+    <details>
+      <summary>Pegar letra con tiempos (formato LRC)</summary>
+      <textarea id="dLrc" rows="7" placeholder="[00:12.30] Primera línea&#10;[00:16.80] Segunda línea"></textarea>
+      <button type="button" class="btn" id="dLrcBtn">Usar esta letra</button>
+    </details>
+    <div class="row right"><button class="btn" value="close">Cerrar</button></div>
+  </form>
+</dialog>
+
+<div id="toasts"></div>
+<div id="drop" class="drop" hidden>Soltá el audio para agregarlo</div>
+<script src="app.js"></script>
+</body>
+</html>

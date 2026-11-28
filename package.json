@@ -1,0 +1,12 @@
+{
+  "name": "karaoke",
+  "version": "1.0.0",
+  "description": "Karaoke local: pegás un link, se separa la voz y cantás con la letra pintada",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^33.0.0"
+  }
+}
